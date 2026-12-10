@@ -1,0 +1,8 @@
+{
+  "name": "GoeCar — StoringLog",
+  "description": "Mobielvriendelijke PWA voor het voertuigstoringslogboek (Renault, Dacia e.a.) met offline IndexedDB-opslag, VIN-decoder, DTC-codes en JSON-back-up.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
