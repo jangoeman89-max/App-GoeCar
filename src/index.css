@@ -2,7 +2,7 @@
 
 @font-face {
   font-family: "Space Grotesk";
-  src: url("/fonts/space_grotesk.ttf") format("truetype");
+  src: url("./assets/fonts/space_grotesk.ttf") format("truetype");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -10,7 +10,7 @@
 
 @font-face {
   font-family: "Plus Jakarta Sans";
-  src: url("/fonts/plus_jakarta_sans.ttf") format("truetype");
+  src: url("./assets/fonts/plus_jakarta_sans.ttf") format("truetype");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -18,7 +18,7 @@
 
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("/fonts/jetbrains_mono.ttf") format("truetype");
+  src: url("./assets/fonts/jetbrains_mono.ttf") format("truetype");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;

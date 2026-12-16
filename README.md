@@ -14,6 +14,15 @@ Mobielvriendelijke Progressive Web App (React, TypeScript, Tailwind CSS) voor he
 
 ```bash
 npm install
-npm run dev     # Start dev server op http://0.0.0.0:3000
+npm run dev     # Start dev server op http://0.0.0.0:3000 (bereikbaar in LAN)
 npm run build   # Bouwt productie-PWA in dist/
+npm run preview # Serveert dist/ op http://0.0.0.0:3000 (bereikbaar in LAN)
 ```
+
+## Bereikbaar maken op hetzelfde netwerk (LAN)
+
+1. Start de server op een pc/server/Raspberry Pi in de werkplaats met `npm run build && npm run preview` (of `npm run dev`).
+2. Zoek het lokale IP-adres van die computer op (bijv. `192.168.1.50`) en zorg dat poort `3000` openstaat in de firewall.
+3. Collega's op dezelfde Wi-Fi openen op hun telefoon `http://192.168.1.50:3000`.
+4. **Tip voor offline PWA-installatie op telefoons:** Voor de Service Worker en "App installeren" op Android/iOS via een lokaal netwerk is HTTPS nodig (bijv. via **Caddy** of **mkcert**).
+

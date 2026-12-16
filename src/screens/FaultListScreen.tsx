@@ -86,7 +86,7 @@ export function FaultListScreen({
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <img
-                src="/icons/icon-192.png"
+                src="./icons/icon-192.png"
                 alt="GoeCar logo"
                 className="h-8 w-8 rounded-lg border border-[#344552] object-cover"
               />

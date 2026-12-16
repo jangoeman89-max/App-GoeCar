@@ -1,33 +1,39 @@
-const CACHE_NAME = 'goecar-storinglog-v1';
+const CACHE_NAME = 'goecar-storinglog-v2';
 
-const APP_SHELL_URLS = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/fonts/space_grotesk.ttf',
-  '/fonts/plus_jakarta_sans.ttf',
-  '/fonts/jetbrains_mono.ttf',
-  '/icons/favicon-32.png',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
-  '/icons/apple-touch-icon.png',
+const RELATIVE_SHELL_PATHS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icons/favicon-32.png',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/apple-touch-icon.png',
 ];
+
+function getScopeBaseUrl() {
+  return new URL('./', self.location.href).href;
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
+      const base = getScopeBaseUrl();
       const cache = await caches.open(CACHE_NAME);
-      await cache.addAll(APP_SHELL_URLS);
+      const shellUrls = RELATIVE_SHELL_PATHS.map((p) => new URL(p, base).href);
+      await cache.addAll(shellUrls);
 
-      // Discover and precache built Vite JS/CSS asset chunks referenced by index.html
+      // Discover and precache built Vite JS/CSS/font assets referenced by index.html
       try {
-        const res = await fetch('/index.html', { cache: 'no-store' });
+        const indexUrl = new URL('./index.html', base).href;
+        const res = await fetch(indexUrl, { cache: 'no-store' });
         if (res.ok) {
           const html = await res.text();
-          const assetMatches = html.match(/\/assets\/[^"'\s>]+/g) || [];
-          const uniqueAssets = Array.from(new Set(assetMatches));
-          if (uniqueAssets.length > 0) {
-            await cache.addAll(uniqueAssets);
+          const assetMatches = html.match(/(?:\.?\/)?assets\/[^"'\s>]+/g) || [];
+          const uniqueAssetUrls = Array.from(
+            new Set(assetMatches.map((m) => new URL(m, base).href))
+          );
+          if (uniqueAssetUrls.length > 0) {
+            await cache.addAll(uniqueAssetUrls);
           }
         }
       } catch {
@@ -63,18 +69,21 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navigation requests: network-first with cached /index.html fallback for offline launch
+  const base = getScopeBaseUrl();
+  const indexUrl = new URL('./index.html', base).href;
+
+  // Navigation requests: network-first with cached index.html fallback for offline launch
   if (request.mode === 'navigate') {
     event.respondWith(
       (async () => {
         try {
           const networkResponse = await fetch(request);
           const cache = await caches.open(CACHE_NAME);
-          cache.put('/index.html', networkResponse.clone());
+          cache.put(indexUrl, networkResponse.clone());
           return networkResponse;
         } catch {
           const cached =
-            (await caches.match('/index.html')) || (await caches.match('/'));
+            (await caches.match(indexUrl)) || (await caches.match(base));
           return cached || Response.error();
         }
       })()
